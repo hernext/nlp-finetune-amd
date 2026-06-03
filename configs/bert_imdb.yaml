@@ -1,0 +1,15 @@
+# BERT fine-tuning config for IMDB sentiment
+model: bert-base-uncased
+dataset: imdb
+epochs: 3
+batch_size: 16
+lr: 2.0e-5
+max_len: 256
+num_labels: 2
+fp16: true
+
+# Notes:
+# - IMDB is binary classification (pos/neg)
+# - 256 tokens is enough for most reviews
+# - fp16 works fine on MI210
+# - 3 epochs usually enough, 5 starts overfitting

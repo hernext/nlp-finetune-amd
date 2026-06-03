@@ -1,0 +1,14 @@
+# GPT-2 fine-tuning config for WikiText
+model: gpt2
+dataset: wikitext
+epochs: 5
+batch_size: 8
+lr: 5.0e-5
+max_len: 512
+gradient_accumulation: 4  # effective batch size = 32
+
+# Notes:
+# - GPT-2 base has 124M params
+# - batch_size 8 fits in MI210 VRAM comfortably
+# - gradient_accumulation=4 gives effective batch of 32
+# - perplexity should drop below 30 after 5 epochs
